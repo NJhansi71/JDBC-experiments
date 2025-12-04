@@ -1,0 +1,39 @@
+package com.jspiders.demo;
+
+import com.mysql.cj.Session;
+import com.mysql.cj.xdevapi.SessionFactory;
+
+import java.lang.module.Configuration;
+
+public class ConnectionDemo {
+    public static void main(String[] args)
+    {
+        System.out.println("Program starts...");
+
+        //load configuration
+        Configuration config = new Configuration();
+        config.configure("hibernate.cfg.xml");
+
+        //build session factory
+        SessionFactory sessionFactory = config.buildSessionFactor();
+        System.out.println("sessionFactory created..");
+
+        //get session from session factory
+        Session session = sessionFactory.openSession();//connect to db
+        System.out.println("session created..");
+
+        //logics
+
+
+        //close session
+        session.close();
+        System.out.println("session closed..");
+        //close session factory
+        sessionFactory.close();
+        System.out.println("sessionFactory closed..");
+
+        System.out.println("Program ends...");
+
+    }
+
+}
