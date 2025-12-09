@@ -21,8 +21,8 @@ public class HQLDemo {
         session.close();
         System.out.println("session closed..");
         sessionFactory.close();
-        System.out.println("sessionFactory closed..");
-        System.out.println("Program ends...");
+        System.out.println("sessionFactory close..");
+        System.out.println("Program ends.....");
 
 
     }
